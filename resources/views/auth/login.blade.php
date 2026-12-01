@@ -1,47 +1,77 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión | Eventos Élite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root { --color-principal: #4a1d6b; --color-oscuro: #2a0f3d; --color-acento: #e0a526; }
+        body { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+               background: linear-gradient(135deg, var(--color-oscuro), var(--color-principal)); }
+        .caja { width: 100%; max-width: 410px; border: 0; border-radius: 14px; }
+        .marca { color: var(--color-oscuro); font-weight: 700; font-size: 1.5rem; }
+        .marca .bi { color: var(--color-acento); }
+        .btn-acento { background: var(--color-acento); color: #2a0f3d; font-weight: 600; border: 0; }
+        .btn-acento:hover { background: #c78f17; color: #fff; }
+        .form-control:focus { border-color: var(--color-principal); box-shadow: 0 0 0 .2rem rgba(74, 29, 107, .2); }
+    </style>
+</head>
+<body>
+    <div class="container px-3">
+        <div class="card caja shadow-lg mx-auto">
+            <div class="card-body p-4 p-md-5">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+                <div class="text-center mb-4">
+                    <div class="marca"><i class="bi bi-stars me-1"></i>Eventos Élite</div>
+                    <p class="text-muted mb-0">Acceso para empleados</p>
+                </div>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                @if ($errors->any())
+                    <div class="alert alert-danger py-2">
+                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        Correo o contraseña incorrectos.
+                    </div>
+                @endif
+
+                @if (session('status'))
+                    <div class="alert alert-success py-2">{{ session('status') }}</div>
+                @endif
+
+                <form method="POST" action="{{ route('login') }}">
+                    @csrf
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input id="email" type="email" name="email" value="{{ old('email') }}"
+                               class="form-control @error('email') is-invalid @enderror"
+                               placeholder="correo@empresa.com" required autofocus autocomplete="username">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input id="password" type="password" name="password"
+                               class="form-control" required autocomplete="current-password">
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                        <label class="form-check-label" for="remember">Recordarme</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-acento w-100 py-2">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <a href="{{ url('/') }}" class="text-decoration-none small" style="color: var(--color-principal);">
+                        <i class="bi bi-arrow-left"></i> Volver al sitio
+                    </a>
+                </div>
+            </div>
         </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    </div>
+</body>
+</html>
