@@ -22,7 +22,7 @@
                         <h5 class="card-title mt-3">Eventos corporativos</h5>
                         <p class="card-text text-muted">Conferencias, lanzamientos, capacitaciones y reuniones empresariales.</p>
                     </div>
-                </div>
+                </div>  
             </div>
             <div class="col-sm-6 col-lg-4">
                 <div class="card tarjeta-servicio h-100 text-center shadow-sm">
