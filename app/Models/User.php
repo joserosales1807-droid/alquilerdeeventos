@@ -22,7 +22,23 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'rol',
     ];
+
+    public function esAdmin(): bool
+    {
+        return $this->rol === 'administrador';
+    }
+
+    public function esEmpleado(): bool
+    {
+        return $this->rol === 'empleado';
+    }
+
+    public function esCliente(): bool
+    {
+        return $this->rol === 'cliente';
+    }
 
     /**
      * The attributes that should be hidden for serialization.
