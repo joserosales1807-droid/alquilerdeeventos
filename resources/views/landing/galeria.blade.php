@@ -1,9 +1,20 @@
 @push('estilos')
 <style>
-    .galeria img { width: 100%; height: 230px; object-fit: cover; border-radius: .5rem; transition: transform .25s; }
+    .galeria img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .5rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); transition: transform .25s; }
     .galeria img:hover { transform: scale(1.03); }
 </style>
 @endpush
+
+@php
+    $fotos = [
+        ['galeria-1.jpg', 'Decoración elegante de boda en dorado y blanco'],
+        ['galeria-2.jpg', 'Mesa decorada con hojas tropicales y ambiente verde'],
+        ['galeria-3.jpg', 'Montaje de graduación en azul y blanco'],
+        ['galeria-4.jpg', 'Escenario con arco de hojas y pista de baile'],
+        ['galeria-5.jpg', 'Ceremonia con sillas doradas y arreglos florales'],
+        ['galeria-6.jpg', 'Salón amplio con iluminación ambiental'],
+    ];
+@endphp
 
 <section id="galeria" class="py-5 bg-light">
     <div class="container py-4">
@@ -14,12 +25,11 @@
         </div>
 
         <div class="row g-3 galeria">
-            <div class="col-6 col-md-4"><img src="https://picsum.photos/seed/evento1/600/450" alt="Evento corporativo" loading="lazy"></div>
-            <div class="col-6 col-md-4"><img src="https://picsum.photos/seed/evento2/600/450" alt="Celebración de boda" loading="lazy"></div>
-            <div class="col-6 col-md-4"><img src="https://picsum.photos/seed/evento3/600/450" alt="Montaje de escenario" loading="lazy"></div>
-            <div class="col-6 col-md-4"><img src="https://picsum.photos/seed/evento4/600/450" alt="Decoración de salón" loading="lazy"></div>
-            <div class="col-6 col-md-4"><img src="https://picsum.photos/seed/evento5/600/450" alt="Iluminación de evento" loading="lazy"></div>
-            <div class="col-6 col-md-4"><img src="https://picsum.photos/seed/evento6/600/450" alt="Mesas para banquete" loading="lazy"></div>
+            @foreach ($fotos as [$archivo, $descripcion])
+                <div class="col-6 col-md-4">
+                    <img src="{{ asset('img/galeria/'.$archivo) }}" alt="{{ $descripcion }}" loading="lazy">
+                </div>
+            @endforeach
         </div>
     </div>
 </section>
