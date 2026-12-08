@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Reserva extends Model
 {
     protected $fillable = [
-        'cliente_id', 'paquete_id', 'fecha_evento', 'hora_inicio',
+        'cliente_id', 'paquete_id', 'servicio_id', 'fecha_evento', 'hora_inicio',
         'hora_finalizacion', 'lugar_evento', 'cantidad_invitados', 'total', 'estado',
     ];
 
@@ -21,6 +21,11 @@ class Reserva extends Model
     public function paquete(): BelongsTo
     {
         return $this->belongsTo(Paquete::class);
+    }
+
+    public function servicio(): BelongsTo
+    {
+        return $this->belongsTo(Servicio::class);
     }
 
     public function pagos(): HasMany
