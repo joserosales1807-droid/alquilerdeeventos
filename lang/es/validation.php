@@ -67,5 +67,9 @@ return [
         'lugar_evento' => 'lugar del evento',
         'fecha_pago' => 'fecha de pago',
         'servicios' => 'servicios',
+        'capacidad_personas' => 'capacidad de personas',
+        'incluye' => 'qué incluye',
+        'item' => 'servicio o paquete',
+        'identidad' => 'identidad',
     ],
 ];
