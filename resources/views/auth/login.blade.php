@@ -25,7 +25,7 @@
 
                 <div class="text-center mb-4">
                     <div class="marca"><i class="bi bi-stars me-1"></i>Eventos Élite</div>
-                    <p class="text-muted mb-0">Acceso para empleados</p>
+                    <p class="text-muted mb-0">Acceso al sistema</p>
                 </div>
 
                 @if ($errors->any())
@@ -65,11 +65,16 @@
                     </button>
                 </form>
 
+                <div class="text-center mt-3 small">
+                    ¿Eres cliente? <a href="{{ route('register') }}" style="color: var(--color-principal);">Regístrate aquí</a>
+                </div>
+
                 <div class="text-center mt-4">
                     <a href="{{ url('/') }}" class="text-decoration-none small" style="color: var(--color-principal);">
                         <i class="bi bi-arrow-left"></i> Volver al sitio
                     </a>
                 </div>
+
             </div>
         </div>
     </div>
