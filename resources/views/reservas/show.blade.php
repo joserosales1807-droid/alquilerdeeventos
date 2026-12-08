@@ -22,6 +22,9 @@
                         <dt class="col-sm-4">Horario</dt><dd class="col-sm-8">{{ substr($reserva->hora_inicio, 0, 5) }} a {{ substr($reserva->hora_finalizacion, 0, 5) }}</dd>
                         <dt class="col-sm-4">Lugar</dt><dd class="col-sm-8">{{ $reserva->lugar_evento }}</dd>
                         <dt class="col-sm-4">Invitados</dt><dd class="col-sm-8">{{ $reserva->cantidad_invitados }}</dd>
+                                                @if ($reserva->servicio)
+                            <dt class="col-sm-4">Servicio</dt><dd class="col-sm-8">{{ $reserva->servicio->nombre }}</dd>
+                        @endif
                         <dt class="col-sm-4">Paquete</dt>
                         <dd class="col-sm-8">
                             {{ $reserva->paquete->nombre ?? 'Sin paquete' }}

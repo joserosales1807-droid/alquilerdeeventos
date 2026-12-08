@@ -21,6 +21,7 @@
         <a class="nav-link {{ request()->is('mobiliarios*') ? 'active' : '' }}" href="{{ url('/mobiliarios') }}"><i class="bi bi-box-seam me-2"></i>Equipos (consulta)</a>
     @else
         <a class="nav-link {{ request()->is('mi-cuenta') ? 'active' : '' }}" href="{{ url('/mi-cuenta') }}"><i class="bi bi-calendar-event me-2"></i>Mis reservas</a>
+        <a class="nav-link {{ request()->is('mi-cuenta/reservar') ? 'active' : '' }}" href="{{ url('/mi-cuenta/reservar') }}"><i class="bi bi-plus-circle me-2"></i>Nueva reserva</a>
     @endif
 
     <a class="nav-link" href="{{ url('/') }}"><i class="bi bi-globe me-2"></i>Ver sitio público</a>

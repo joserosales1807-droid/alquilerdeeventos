@@ -12,7 +12,7 @@ class ReservaController extends Controller
 {
     public function index(Request $request)
     {
-        $reservas = Reserva::with(['cliente', 'paquete'])->withSum('pagos', 'monto')
+        $reservas = Reserva::with(['cliente', 'paquete', 'servicio'])->withSum('pagos', 'monto')
             ->when($request->q, fn ($query, $buscar) => $query->whereHas(
                 'cliente', fn ($c) => $c->where('nombre', 'like', "%{$buscar}%")->orWhere('identidad', 'like', "%{$buscar}%")
             ))
@@ -40,7 +40,7 @@ class ReservaController extends Controller
 
     public function show(Reserva $reserva)
     {
-        $reserva->load(['cliente', 'paquete.servicios', 'pagos']);
+        $reserva->load(['cliente', 'paquete.servicios', 'servicio', 'pagos']);
 
         return view('reservas.show', compact('reserva'));
     }

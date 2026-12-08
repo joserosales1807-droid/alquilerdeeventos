@@ -21,7 +21,7 @@
     <div class="card shadow-sm border-0">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
-                <thead><tr><th>Cliente</th><th>Fecha</th><th>Lugar</th><th>Paquete</th><th>Total</th><th>Saldo</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+                <thead><tr><th>Cliente</th><th>Fecha</th><th>Lugar</th><th>Paquete / servicio</th><th>Total</th><th>Saldo</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
                 <tbody>
                     @forelse ($reservas as $reserva)
                         @php $saldo = max(0, $reserva->total - ($reserva->pagos_sum_monto ?? 0)); @endphp
@@ -29,7 +29,7 @@
                             <td class="fw-semibold">{{ $reserva->cliente->nombre }}</td>
                             <td>{{ $reserva->fecha_evento }}</td>
                             <td>{{ $reserva->lugar_evento }}</td>
-                            <td>{{ $reserva->paquete->nombre ?? '—' }}</td>
+                            <td>{{ $reserva->paquete->nombre ?? $reserva->servicio->nombre ?? '—' }}</td>
                             <td>L. {{ number_format($reserva->total, 2) }}</td>
                             <td>L. {{ number_format($saldo, 2) }}</td>
                             <td>
