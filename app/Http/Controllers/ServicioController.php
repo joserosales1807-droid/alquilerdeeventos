@@ -51,11 +51,13 @@ class ServicioController extends Controller
     private function validar(Request $request): array
     {
         return $request->validate([
-            'nombre'            => 'required|string|max:120',
-            'descripcion'       => 'required|string|max:1000',
-            'precio_base'       => 'required|numeric|min:0',
-            'duracion_estimada' => 'required|integer|min:1',
-            'estado'            => 'required|in:activo,inactivo',
+            'nombre'             => 'required|string|max:120',
+            'descripcion'        => 'required|string|max:1000',
+            'incluye'            => 'nullable|string|max:1500',
+            'precio_base'        => 'required|numeric|min:0',
+            'duracion_estimada'  => 'required|integer|min:1',
+            'capacidad_personas' => 'required|integer|min:1',
+            'estado'             => 'required|in:activo,inactivo',
         ]);
     }
 }

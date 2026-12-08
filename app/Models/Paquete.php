@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Paquete extends Model
 {
-    protected $fillable = ['nombre', 'descripcion', 'precio', 'duracion', 'estado'];
+    protected $fillable = ['nombre', 'descripcion', 'precio', 'duracion', 'capacidad_personas', 'estado'];
 
     public function servicios(): BelongsToMany
     {

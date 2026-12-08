@@ -64,13 +64,14 @@ class PaqueteController extends Controller
     private function validar(Request $request): array
     {
         return $request->validate([
-            'nombre'      => 'required|string|max:120',
-            'descripcion' => 'required|string|max:1000',
-            'precio'      => 'required|numeric|min:0',
-            'duracion'    => 'required|integer|min:1',
-            'estado'      => 'required|in:activo,inactivo',
-            'servicios'   => 'required|array|min:1',
-            'servicios.*' => 'exists:servicios,id',
+            'nombre'             => 'required|string|max:120',
+            'descripcion'        => 'required|string|max:1000',
+            'precio'             => 'required|numeric|min:0',
+            'duracion'           => 'required|integer|min:1',
+            'capacidad_personas' => 'required|integer|min:1',
+            'estado'             => 'required|in:activo,inactivo',
+            'servicios'          => 'required|array|min:1',
+            'servicios.*'        => 'exists:servicios,id',
         ]);
     }
 }

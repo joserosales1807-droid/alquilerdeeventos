@@ -23,7 +23,7 @@
             <div class="col-md-4">
                 <i class="bi bi-telephone-fill fs-1"></i>
                 <h5 class="mt-2">Teléfono</h5>
-                <p class="opacity-75 mb-0">+504 0000-0000</p>
+                <p class="opacity-75 mb-0">+504 9298-0391</p>
             </div>
             <div class="col-md-4">
                 <i class="bi bi-envelope-fill fs-1"></i>
@@ -33,7 +33,7 @@
         </div>
 
         <div class="text-center mt-5">
-            <a href="https://wa.me/50400000000?text=Hola,%20quiero%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios"
+            <a href="https://wa.me/50492980391?text=Hola,%20quiero%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios"
                class="btn btn-acento btn-lg me-2 mb-2" target="_blank" rel="noopener">
                 <i class="bi bi-whatsapp"></i> Solicitar información
             </a>

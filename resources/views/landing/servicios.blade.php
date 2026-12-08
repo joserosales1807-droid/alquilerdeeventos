@@ -15,7 +15,7 @@
         <div class="text-center mb-5">
             <h2 class="titulo-seccion">Nuestros servicios</h2>
             <div class="linea"></div>
-            <p class="text-muted mt-3">Todo lo que necesitas para que tu evento salga perfecto.</p>
+            <p class="text-muted mt-3">Todo lo que necesitas para que tu evento salga perfecto. Toca un servicio para ver todo lo que incluye.</p>
         </div>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
@@ -29,6 +29,10 @@
                             <div class="mt-auto pt-2 fw-semibold" style="color: var(--color-principal);">
                                 Desde L. {{ number_format($servicio->precio_base, 2) }}
                             </div>
+                            <button type="button" class="btn btn-acento btn-sm mt-3 stretched-link"
+                                    data-bs-toggle="modal" data-bs-target="#modalDetalle" data-clave="s-{{ $servicio->id }}">
+                                <i class="bi bi-eye"></i> Ver detalle y reservar
+                            </button>
                         </div>
                     </div>
                 </div>

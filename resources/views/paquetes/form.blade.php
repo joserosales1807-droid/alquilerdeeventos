@@ -20,17 +20,22 @@
                         <textarea name="descripcion" rows="3" class="form-control @error('descripcion') is-invalid @enderror">{{ old('descripcion', $paquete->descripcion) }}</textarea>
                         @error('descripcion') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label class="form-label">Precio (L.)</label>
                         <input type="number" step="0.01" min="0" name="precio" value="{{ old('precio', $paquete->precio) }}" class="form-control @error('precio') is-invalid @enderror">
                         @error('precio') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label class="form-label">Duración (horas)</label>
                         <input type="number" min="1" name="duracion" value="{{ old('duracion', $paquete->duracion) }}" class="form-control @error('duracion') is-invalid @enderror">
                         @error('duracion') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
+                        <label class="form-label">Para cuántas personas</label>
+                        <input type="number" min="1" name="capacidad_personas" value="{{ old('capacidad_personas', $paquete->capacidad_personas ?? 50) }}" class="form-control @error('capacidad_personas') is-invalid @enderror">
+                        @error('capacidad_personas') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                    <div class="col-md-3">
                         <label class="form-label">Estado</label>
                         <select name="estado" class="form-select @error('estado') is-invalid @enderror">
                             <option value="activo" @selected(old('estado', $paquete->estado) === 'activo')>Activo</option>

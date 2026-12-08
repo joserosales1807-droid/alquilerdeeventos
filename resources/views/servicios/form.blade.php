@@ -20,17 +20,27 @@
                         <textarea name="descripcion" rows="3" class="form-control @error('descripcion') is-invalid @enderror">{{ old('descripcion', $servicio->descripcion) }}</textarea>
                         @error('descripcion') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-12">
+                        <label class="form-label">¿Qué incluye? <small class="text-muted">(un elemento por línea)</small></label>
+                        <textarea name="incluye" rows="4" class="form-control @error('incluye') is-invalid @enderror" placeholder="Ej: Coordinador general en sitio&#10;Supervisión de proveedores">{{ old('incluye', $servicio->incluye) }}</textarea>
+                        @error('incluye') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                    <div class="col-md-3">
                         <label class="form-label">Precio base (L.)</label>
                         <input type="number" step="0.01" min="0" name="precio_base" value="{{ old('precio_base', $servicio->precio_base) }}" class="form-control @error('precio_base') is-invalid @enderror">
                         @error('precio_base') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Duración estimada (horas)</label>
+                    <div class="col-md-3">
+                        <label class="form-label">Duración (horas)</label>
                         <input type="number" min="1" name="duracion_estimada" value="{{ old('duracion_estimada', $servicio->duracion_estimada) }}" class="form-control @error('duracion_estimada') is-invalid @enderror">
                         @error('duracion_estimada') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
+                        <label class="form-label">Para cuántas personas</label>
+                        <input type="number" min="1" name="capacidad_personas" value="{{ old('capacidad_personas', $servicio->capacidad_personas ?? 50) }}" class="form-control @error('capacidad_personas') is-invalid @enderror">
+                        @error('capacidad_personas') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                    <div class="col-md-3">
                         <label class="form-label">Estado</label>
                         <select name="estado" class="form-select @error('estado') is-invalid @enderror">
                             <option value="activo" @selected(old('estado', $servicio->estado) === 'activo')>Activo</option>
