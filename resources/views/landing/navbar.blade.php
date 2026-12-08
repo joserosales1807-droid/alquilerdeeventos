@@ -34,7 +34,7 @@
                     @if (Route::has('login'))
                         <li class="nav-item">
                             <a class="btn btn-outline-acento btn-sm ms-lg-2" href="{{ route('login') }}">
-                                <i class="bi bi-box-arrow-in-right"></i> Acceso empleados
+                               <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
                             </a>
                         </li>
                     @endif
